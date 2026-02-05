@@ -9,15 +9,17 @@ import org.springframework.web.bind.annotation.*;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @RestController
 public class BuildingAPI {
     @Autowired
     private BuildingService buildingService;
     @GetMapping("/api/building/")
-    public List<BuildingDTO> GetMapping(BuildingDTO buildingDTO,
+    public List<BuildingDTO> GetMapping(@RequestParam Map<String, Object> params,
                                         @RequestParam(name = "typeCode", required = false) List<String> typeCode){
-        List<BuildingDTO> result = buildingService.findAll(buildingDTO.getName(),buildingDTO.getDistrictID());
+        List<BuildingDTO> result = buildingService.findAll(params,typeCode);
         return result;
     }
 

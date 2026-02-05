@@ -4,8 +4,10 @@ import javaweb.repository.entity.BuildingEntity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 
 public interface BuildingRepository {
-    List<BuildingEntity> findAll(String name,Long districtID);
+    List<BuildingEntity> findAll(Map<String, Object> params,List<String> typeCode);
 }

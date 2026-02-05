@@ -4,15 +4,14 @@ public class BuildingDTO {
     private String name;
     private Integer numberOfBasement;
     private String address;
-    private Long districtID;
+    private String managerName;
+    private String managerPhoneNumber;
+    private  Long floorArea;
+    private String rentArea;
+    private Long rentPrice;
+    private String serviceFee;
+    private String brokerageFee;
 
-    public Long getDistrictID() {
-        return districtID;
-    }
-
-    public void setDistrictID(Long districtID) {
-        this.districtID = districtID;
-    }
 
     public String getName() {
         return name;
@@ -38,5 +37,59 @@ public class BuildingDTO {
         this.address = address;
     }
 
+    public String getRentArea() {
+        return rentArea;
+    }
 
+    public void setRentArea(String rentArea) {
+        this.rentArea = rentArea;
+    }
+
+    public String getManagerName() {
+        return managerName;
+    }
+
+    public void setManagerName(String managerName) {
+        this.managerName = managerName;
+    }
+
+    public String getManagerPhoneNumber() {
+        return managerPhoneNumber;
+    }
+
+    public void setManagerPhoneNumber(String managerPhoneNumber) {
+        this.managerPhoneNumber = managerPhoneNumber;
+    }
+
+    public Long getFloorArea() {
+        return floorArea;
+    }
+
+    public void setFloorArea(Long floorArea) {
+        this.floorArea = floorArea;
+    }
+
+    public Long getRentPrice() {
+        return rentPrice;
+    }
+
+    public void setRentPrice(Long rentPrice) {
+        this.rentPrice = rentPrice;
+    }
+
+    public String getServiceFee() {
+        return serviceFee;
+    }
+
+    public void setServiceFee(String serviceFee) {
+        this.serviceFee = serviceFee;
+    }
+
+    public String getBrokerageFee() {
+        return brokerageFee;
+    }
+
+    public void setBrokerageFee(String brokerageFee) {
+        this.brokerageFee = brokerageFee;
+    }
 }
