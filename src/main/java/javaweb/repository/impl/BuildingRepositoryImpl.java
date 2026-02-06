@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Repository
 public class BuildingRepositoryImpl implements BuildingRepository {
@@ -26,11 +27,6 @@ public class BuildingRepositoryImpl implements BuildingRepository {
         if (typeCode != null && typeCode.size() != 0 ){
             sql.append(" INNER JOIN buildingrenttype ON b.id = buildingrenttype.buildingid ");
             sql.append(" INNER JOIN renttype ON renttype.id = buildingrenttype.renttypeid ");
-        }
-        String rentAreaTo = (String)params.get("areaTo");
-        String rentAreaFrom = (String)params.get("areaFrom");
-        if (StringUtil.checkString(rentAreaTo) || StringUtil.checkString(rentAreaFrom)){
-            sql.append(" INNER JOIN rentarea ON rentarea.buildingid = b.id ");
         }
     }
 
@@ -57,12 +53,14 @@ public class BuildingRepositoryImpl implements BuildingRepository {
         String rentAreaTo = (String)params.get("areaTo");
         String rentAreaFrom = (String)params.get("areaFrom");
         if(StringUtil.checkString(rentAreaTo) || StringUtil.checkString(rentAreaFrom)){
+            where.append(" AND EXISTS (SELECT * FROM rentarea r WHERE b.id = r.buildingid ");
             if (StringUtil.checkString(rentAreaTo)){
-                where.append( " AND rentarea.value >= " + rentAreaTo);
+                where.append( " AND r.value >= " + rentAreaTo);
             }
             if (StringUtil.checkString(rentAreaFrom)){
-                where.append(" AND rentarea.value <= " + rentAreaFrom);
+                where.append(" AND r.value <= " + rentAreaFrom);
             }
+            where.append(") ");
         }
 
         String rentPriceTo = (String)params.get("rentPriceTo");
@@ -75,13 +73,20 @@ public class BuildingRepositoryImpl implements BuildingRepository {
                 where.append(" AND b.rentprice <= " + rentPriceFrom);
             }
         }
-
+        //java 7
+//        if (typeCode != null && typeCode.size() != 0 ){
+//            List<String> code = new ArrayList<>();
+//            for( String item : typeCode ){
+//                code.add("'" + item + "'");
+//            }
+//            where.append(" AND renttype.code IN(" + String.join(",",code) + ") ");
+//        }
+        //java 8
         if (typeCode != null && typeCode.size() != 0 ){
-            List<String> code = new ArrayList<>();
-            for( String item : typeCode ){
-                code.add("'" + item + "'");
-            }
-            where.append(" AND renttype.code IN(" + String.join(",",code) + ") ");
+            where.append(" AND(");
+            String sql = typeCode.stream().map(it -> "renttype.code LIKE " + "'%" + it + "%'").collect(Collectors.joining(" OR "));
+            where.append(sql);
+            where.append(") ");
         }
     }
 
