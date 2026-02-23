@@ -1,5 +1,6 @@
 package javaweb.repository;
 
+import javaweb.builder.BuildingSearchBuilder;
 import javaweb.repository.entity.BuildingEntity;
 
 import java.util.ArrayList;
@@ -9,5 +10,5 @@ import java.util.Objects;
 
 
 public interface BuildingRepository {
-    List<BuildingEntity> findAll(Map<String, Object> params,List<String> typeCode);
+    List<BuildingEntity> findAll(BuildingSearchBuilder buildingSearchBuilder);
 }

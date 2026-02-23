@@ -1,6 +1,8 @@
 package javaweb.service.impl;
 
+import javaweb.builder.BuildingSearchBuilder;
 import javaweb.converter.BuildingDTOConverter;
+import javaweb.converter.BuildingSearchBuilderConverter;
 import javaweb.model.BuildingDTO;
 import javaweb.repository.BuildingRepository;
 import javaweb.repository.DistrictRepository;
@@ -23,9 +25,12 @@ public class BuildingServiceImpl implements BuildingService {
     private BuildingRepository buildingRepository;
     @Autowired
     private BuildingDTOConverter buildingDTOConverter;
+    @Autowired
+    private BuildingSearchBuilderConverter buildingSearchBuilderConverter;
     @Override
     public List<BuildingDTO> findAll(Map<String, Object> params,List<String> typeCode) {
-        List<BuildingEntity> buildingEntities = buildingRepository.findAll(params,typeCode);
+        BuildingSearchBuilder buildingSearchBuilder = buildingSearchBuilderConverter.toBuildingSearchBuilder(params, typeCode);
+        List<BuildingEntity> buildingEntities = buildingRepository.findAll(buildingSearchBuilder);
         List<BuildingDTO> result = new ArrayList<BuildingDTO>();
         for (BuildingEntity item : buildingEntities){
             BuildingDTO buildingDTO = buildingDTOConverter.toBuildingDTO(item);
