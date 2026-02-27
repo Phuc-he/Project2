@@ -1,9 +1,27 @@
 package javaweb.repository.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "rentarea")
 public class RentAreaEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "value")
     private String value;
-    private Long buildingId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "buildingid")
+    private BuildingEntity building;
+
+    public BuildingEntity getBuilding() {
+        return building;
+    }
+
+    public void setBuilding(BuildingEntity building) {
+        this.building = building;
+    }
 
     public Long getId() {
         return id;
@@ -21,11 +39,5 @@ public class RentAreaEntity {
         this.value = value;
     }
 
-    public Long getBuildingId() {
-        return buildingId;
-    }
 
-    public void setBuildingId(Long buildingId) {
-        this.buildingId = buildingId;
-    }
 }

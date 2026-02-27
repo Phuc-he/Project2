@@ -1,18 +1,59 @@
 package javaweb.repository.entity;
 
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "building")
 public class BuildingEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "name")
     private String name;
+    @Column(name = "numberofbasement")
     private Integer numberOfBasement;
+    @Column(name = "ward")
     private String ward;
+    @Column(name = "street")
     private String street;
-    private Long districtID;
+    @Column(name = "floorarea")
     private Long floorArea;
+    @Column(name = "rentprice")
     private Long rentPrice;
+    @Column(name = "servicefee")
     private String serviceFee;
+    @Column(name = "brokeragefee")
     private String BrokerageFee;
+    @Column(name = "managername")
     private String managerName;
+    @Column(name = "managerphonenumber")
     private String managerPhoneNumber;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "districtid")
+    private DistrictEntity district;
+
+    @OneToMany(mappedBy = "building",fetch = FetchType.LAZY)
+    private List<RentAreaEntity> items = new ArrayList<>();
+
+    public List<RentAreaEntity> getItems() {
+        return items;
+    }
+
+    public void setItems(List<RentAreaEntity> items) {
+        this.items = items;
+    }
+
+    public DistrictEntity getDistrict() {
+        return district;
+    }
+
+    public void setDistrict(DistrictEntity district) {
+        this.district = district;
+    }
 
     public Long getId() {
         return id;
@@ -20,14 +61,6 @@ public class BuildingEntity {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Long getDistrictID() {
-        return districtID;
-    }
-
-    public void setDistrictID(Long districtID) {
-        this.districtID = districtID;
     }
 
     public String getName() {

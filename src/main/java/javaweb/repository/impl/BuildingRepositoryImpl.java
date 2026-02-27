@@ -3,8 +3,11 @@ package javaweb.repository.impl;
 import javaweb.builder.BuildingSearchBuilder;
 import javaweb.repository.BuildingRepository;
 import javaweb.repository.entity.BuildingEntity;
+import javaweb.repository.entity.DistrictEntity;
 import javaweb.utils.NumberUtil;
 import javaweb.utils.StringUtil;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Repository;
 
 import java.lang.reflect.Field;
@@ -16,10 +19,14 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Repository
+@PropertySource("classpath:application.properties")
 public class BuildingRepositoryImpl implements BuildingRepository {
-    private static String DB_URL = "jdbc:mysql://localhost:3306/estatebasic";
-    private static String USER_NAME = "root";
-    private static String PASSWORD = "123456";
+    @Value("${spring.datasource.url}")
+    private String DB_URL;
+    @Value("${spring.datasource.username}")
+    private String USER_NAME;
+    @Value("${spring.datasource.password}")
+    private String PASSWORD;
 
     public static void joinTable(BuildingSearchBuilder buildingSearchBuilder,StringBuilder sql){
         Long staffId =buildingSearchBuilder.getStaffId();
@@ -134,7 +141,15 @@ public class BuildingRepositoryImpl implements BuildingRepository {
                 building.setStreet(rs.getString("street"));
                 building.setWard(rs.getString("ward"));
                 building.setNumberOfBasement(rs.getInt("numberofbasement"));
-                building.setDistrictID(rs.getLong("districtid"));
+                Long districtId = rs.getLong("districtid");
+                if( districtId != null){
+                    // Tạo mới đối tượng DistrictEntity
+                    DistrictEntity districtEntity = new DistrictEntity();
+                    // Gán ID vào đối tượng này
+                    districtEntity.setId(districtId);
+                    // Sau đó mới set đối tượng này vào building
+                    building.setDistrict(districtEntity);
+                }
                 building.setFloorArea(rs.getLong("floorarea"));
                 building.setRentPrice(rs.getLong("rentprice"));
                 building.setServiceFee(rs.getString("servicefee"));

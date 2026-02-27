@@ -1,8 +1,31 @@
 package javaweb.repository.entity;
 
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "district")
 public class DistrictEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String code, name;
+    @Column(name = "code")
+    private String code;
+    @Column(name = "name")
+    private String name;
+
+    @OneToMany(mappedBy = "district",fetch = FetchType.LAZY)
+    private List<BuildingEntity> items = new ArrayList<>();
+
+    public List<BuildingEntity> getItems() {
+        return items;
+    }
+
+    public void setItems(List<BuildingEntity> items) {
+        this.items = items;
+    }
 
     public Long getId() {
         return id;
